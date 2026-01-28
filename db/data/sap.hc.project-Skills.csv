@@ -1,0 +1,6 @@
+code,name,descr
+ROLE_ADM,Administrator,Full access to system settings and user management
+ROLE_PM,Project Manager,Can create projects and assign tasks
+ROLE_DEV,Developer,Can view tasks and commit code artifacts
+ROLE_QA,Quality Assurance,Can view projects and log bug reports
+ROLE_VWR,Viewer,Read-only access to public project dashboards

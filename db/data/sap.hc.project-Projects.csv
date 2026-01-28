@@ -1,0 +1,6 @@
+ID,name,description,createdAt,createdBy,modifiedAt,modifiedBy
+PRJ-Alpha,Website Redesign,Overhaul of the main corporate e-commerce portal,2026-03-20T10:00:00Z,1001,2026-08-15T14:00:00Z,1002
+PRJ-Beta,Mobile App iOS,Native iOS application for customer loyalty,2026-03-25T09:30:00Z,1002,2026-09-10T11:20:00Z,1001
+PRJ-Gamma,Database Migration,Moving legacy SQL data to cloud infrastructure,2026-02-10T13:15:00Z,1001,2026-11-05T16:00:00Z,1004
+PRJ-Delta,Internal HR Tool,Employee portal for leave management,2026-02-05T08:45:00Z,1003,2026-10-22T09:10:00Z,1003
+PRJ-Epsilon,API Gateway,Unified entry point for all microservices,2026-02-12T15:00:00Z,1002,2026-12-01T10:30:00Z,1005

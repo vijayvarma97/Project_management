@@ -1,0 +1,6 @@
+code,name,descr
+STS_NEW,New,Newly created task not yet started
+STS_OPEN,Open,Task ready to be picked up
+STS_INPR,In Progress,Work is currently being done
+STS_DONE,Completed,Task finished and verified
+STS_BLK,Blocked,Task cannot proceed due to dependencies

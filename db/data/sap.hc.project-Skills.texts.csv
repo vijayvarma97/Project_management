@@ -1,0 +1,6 @@
+code,locale,name,descr
+EMAIL_WEL,en-US,Welcome to the Team,Subject line for new user onboarding
+EMAIL_WEL,ja-JP,チームへようこそ,Subject line for new user onboarding in Japanese
+EMAIL_RST,en-US,Password Reset Request,Subject line for forgotten password flow
+EMAIL_RST,pt-BR,Redefinição de Senha,Subject line for forgotten password flow in Portuguese
+EMAIL_DUE,en-US,Task Overdue Alert,Subject line for missed deadlines

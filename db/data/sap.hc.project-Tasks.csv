@@ -1,0 +1,6 @@
+ID,title,descr,type_code,status_code,priority_code,startDate,endDate,plannedDuration,actualDuration,percentComplete,constraintType,parent_ID,skillRequired_code,createdAt,createdBy,modifiedAt,modifiedBy
+TSK-1001,Database Setup,Initialize Cloud DB instance,TYP_DEV,STS_DONE,PRIO_HI,2026-2-01,2023-10-03,24,20,100,ASAP,,SKILL_SQL,2026-09-28T10:00:00Z,admin,2026-10-03T15:00:00Z,admin
+TSK-1002,Backend API,Create REST endpoints,TYP_DEV,STS_INPR,PRIO_HI,2026-2-04,2026-10-15,80,45,50,FNET,TSK-1001,SKILL_NODE,2026-09-29T11:00:00Z,admin,2026-10-10T09:00:00Z,user1
+TSK-1003,UI Mockups,Figma designs for dashboard,TYP_DES,STS_DONE,PRIO_MED,2026-2-01,2026-10-05,40,38,100,ASAP,,SKILL_UX,2026-09-30T09:30:00Z,manager,2026-10-05T17:00:00Z,manager
+TSK-1004,Frontend Impl,Implement React components,TYP_DEV,STS_OPEN,PRIO_MED,2026-2-16,2026-10-30,120,0,0,SNET,TSK-1003,SKILL_REACT,2026-10-01T14:00:00Z,admin,2026-10-01T14:00:00Z,admin
+TSK-1005,User Testing,UAT with client group A,TYP_QA,STS_NEW,PRIO_LOW,2026-2-01,2026-11-05,30,0,0,FNLT,,SKILL_QA,2026-10-02T08:00:00Z,manager,2026-10-02T08:00:00Z,manager

@@ -1,0 +1,6 @@
+code,name,descr
+STS_01,Draft,Initial creation phase subject to review
+STS_02,Active,Approved and currently in progress
+STS_03,On_Hold,Paused due to external dependencies or budget
+STS_04,Completed,Finished and delivered to stakeholders
+STS_05,Archived,Closed and stored for historical reference

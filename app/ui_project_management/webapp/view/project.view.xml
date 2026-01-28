@@ -1,0 +1,119 @@
+<mvc:View
+    controllerName="uiprojectmanagement.controller.project"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:gantt="sap.gantt.simple"
+    xmlns:table="sap.ui.table"
+    height="100%">
+    
+    <Page title="Project Timeline (WBS)" floatingFooter="true" enableScrolling="false">
+        <content>
+            <gantt:GanttChartContainer id="ganttContainer">
+                <gantt:toolbar>
+                    <gantt:ContainerToolbar>
+                        <gantt:content>
+                            <Button icon="sap-icon://zoom-in" press="onZoomIn"/>
+                            <Button icon="sap-icon://zoom-out" press="onZoomOut"/>
+                        </gantt:content>
+                    </gantt:ContainerToolbar>
+                </gantt:toolbar>
+                
+                <gantt:ganttCharts>
+                    <gantt:GanttChartWithTable 
+    id="ganttChart" 
+    shapeDrop="onShapeDrop">
+    
+    <gantt:table>
+        <table:TreeTable
+        visibleRowCountMode="Auto"
+            selectionMode="Single"
+            rows="{
+                path: '/Tasks',
+                parameters: {
+                    expand: 'children',
+                    navigation: {
+                'children': 'children'
+            },
+                    $count: true,
+                    $orderby: 'startDate asc'
+                },
+                filters: [
+                    { path: 'parent_ID', operator: 'EQ', value1: null }
+                ]
+            }">
+            
+            <table:columns>
+                <table:Column label="Task Name" width="15rem">
+                    <table:template>
+                        <Text text="{title}" wrapping="false" />
+                    </table:template>
+                </table:Column>
+                <table:Column label="Progress" width="6rem">
+              
+                    <table:template>
+                        <ProgressIndicator 
+                            percentValue="{percentComplete}" 
+                            displayValue="{percentComplete}%" 
+                            state="{statusCriticality}"/>
+                    </table:template>
+                </table:Column>
+            </table:columns>
+
+            <table:rowSettingsTemplate>
+                <gantt:GanttRowSettings>
+                    <gantt:shapes1> 
+                        <gantt:BaseRectangle 
+                            time="{startDate}" 
+                            endTime="{endDate}" 
+                            title="{title}"
+                            fill="#759421"
+                            selectable="true"
+                            visible="{= ${type_code} === 'TASK' }"/>
+                        
+                        <gantt:BaseDiamond 
+                            time="{startDate}" 
+                            title="{title}"
+                            fill="#e09d00"
+                            visible="{= ${type_code} === 'MILESTONE' }"/>
+                            
+                        <gantt:BaseChevron 
+                            time="{startDate}" 
+                            endTime="{endDate}" 
+                            title="{title}"
+                            fill="#427cac"
+                            visible="{= ${type_code} === 'PHASE' }"/>
+                    </gantt:shapes1>
+                </gantt:GanttRowSettings>
+            </table:rowSettingsTemplate>
+
+        </table:TreeTable>
+    </gantt:table>
+</gantt:GanttChartWithTable>
+                </gantt:ganttCharts>
+            </gantt:GanttChartContainer>
+
+<!-- <Table items="{/Projects}" width="auto">
+    <columns>
+        <Column width="15rem">
+            <Text text="ID " />
+        </Column>
+        
+        <Column width="6rem">
+            <Text text="name" />
+        </Column>
+    </columns>
+
+    <items>
+        <ColumnListItem>
+            <cells>
+                <Text text="{ID}" wrapping="false" />
+                
+                <Text text="{name}" /> 
+            </cells>
+        </ColumnListItem>
+    </items>
+</Table> -->
+
+        </content>
+    </Page>
+</mvc:View>

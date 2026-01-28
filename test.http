@@ -1,0 +1,183 @@
+### ------------------------------------------------------------------------
+### 1. Initialize Master Data (CodeLists)
+### Warning: Create these first so foreign keys (type_code, status_code) work
+### ------------------------------------------------------------------------
+
+# 1.1 Task Types (Phase, Milestone, Task)
+POST http://localhost:4004/odata/v4/project/TaskTypes
+Content-Type: application/json
+
+{ "code": "PHASE", "name": "Project Phase", "descr": "Top level container" }
+
+###
+POST http://localhost:40005/odata/v4/project/TaskTypes
+Content-Type: application/json
+
+{ "code": "TASK", "name": "Standard Task", "descr": "Actionable item" }
+
+###
+POST http://localhost:4004/odata/v4/project/TaskTypes
+Content-Type: application/json
+
+{ "code": "MILESTONE", "name": "Milestone", "descr": "Zero duration marker" }
+
+# 1.2 Task Statuses
+###
+POST http://localhost:4004/odata/v4/project/TaskStatuses
+Content-Type: application/json
+
+{ "code": "OPEN", "name": "Open" }
+
+###
+POST http://localhost:4004/odata/v4/project/TaskStatuses
+Content-Type: application/json
+
+{ "code": "IN_PROGRESS", "name": "In Progress" }
+
+# 1.3 Priorities
+###
+POST http://localhost:4004/odata/v4/project/Priorities
+Content-Type: application/json
+
+{ "code": "HIGH", "name": "High Priority" }
+
+###
+POST http://localhost:4004/odata/v4/project/Priorities
+Content-Type: application/json
+
+{ "code": "MEDIUM", "name": "Medium Priority" }
+
+# 1.4 Skills
+###
+POST http://localhost:4004/odata/v4/project/Skills
+Content-Type: application/json
+
+{ "code": "ABAP", "name": "ABAP Development" }
+
+###
+POST http://localhost:4004/odata/v4/project/Skills
+Content-Type: application/json
+
+{ "code": "UI5", "name": "SAP UI5 / Fiori" }
+
+
+### ------------------------------------------------------------------------
+### 2. Create Employees (Resource Pool)
+### ------------------------------------------------------------------------
+# Create Employee 1
+POST http://localhost:4004/odata/v4/project/EmployeeLookup
+Content-Type: application/json
+
+{
+  "ID": "emp-001",
+  "name": "Alice Johnson",
+  "email": "alice.johnson@example.com"
+}
+
+###
+# Create Employee 2
+POST http://localhost:4004/odata/v4/project/EmployeeLookup
+Content-Type: application/json
+
+{
+  "ID": "emp-003",
+  "name": "Bob Smith",
+  "email": "bob.smith@example.com"
+}
+
+
+### ------------------------------------------------------------------------
+### 3. Create Project Header
+### ------------------------------------------------------------------------
+POST http://localhost:4004/odata/v4/project/Projects
+Content-Type: application/json
+
+{
+  "ID": "proj-100",
+  "name": "SAP BTP Migration",
+  "description": "Migration of legacy on-premise apps to BTP Cloud Foundry"
+}
+
+
+### ------------------------------------------------------------------------
+### 4. Create WBS Hierarchy (Tasks)
+### This demonstrates the parent/child structure for the Gantt chart
+### ------------------------------------------------------------------------
+
+# 4.1 Create Parent Phase (Level 1)
+# Note: We use *_code fields to link to the CodeLists created in Step 1
+POST http://localhost:4004/odata/v4/project/Tasks
+Content-Type: application/json
+
+{
+  "ID": "task-100",
+  "title": "Phase 1: Foundation",
+  "descr": "Setting up BTP Subaccount and Cloud Connector",
+  "type_code": "PHASE",
+  "status_code": "IN_PROGRESS",
+  "priority_code": "HIGH",
+  "startDate": "2024-02-01T09:00:00Z",
+  "endDate": "2024-02-28T17:00:00Z",
+  "plannedDuration": 160,
+  "percentComplete": 45.00,
+  "constraintType": "MustStartOn"
+}
+
+###
+
+# 4.2 Create Child Task (Level 2) - Linked to Parent Phase
+# Note: 'parent_ID' links this task to "Phase 1" created above
+POST http://localhost:4004/odata/v4/project/Tasks
+Content-Type: application/json
+
+{
+  "ID": "task-101",
+  "parent_ID": "task-100",
+  "title": "Configure Cloud Connector",
+  "descr": "Install and map virtual to internal hosts",
+  "type_code": "TASK",
+  "status_code": "OPEN",
+  "priority_code": "HIGH",
+  "skillRequired_code": "ABAP",
+  "startDate": "2024-02-05T09:00:00Z",
+  "endDate": "2024-02-10T17:00:00Z",
+  "plannedDuration": 40,
+  "percentComplete": 0.00,
+  "constraintType": "AsSoonAsPossible"
+}
+
+###
+
+# 4.3 Create Milestone (Level 2)
+POST http://localhost:4004/odata/v4/project/Tasks
+Content-Type: application/json
+
+{
+  "ID": "task-102",
+  "parent_ID": "task-100",
+  "title": "Connectivity Established",
+  "descr": "Sign-off on connectivity tests",
+  "type_code": "MILESTONE",
+  "status_code": "OPEN",
+  "priority_code": "MEDIUM",
+  "startDate": "2024-02-11T09:00:00Z",
+  "endDate": "2024-02-11T10:00:00Z",
+  "plannedDuration": 0,
+  "percentComplete": 0.00,
+  "constraintType": "MustStartOn"
+}
+
+
+### ------------------------------------------------------------------------
+### 5. Assign Resources (TaskAssignments)
+### ------------------------------------------------------------------------
+
+# Assign Alice (emp-001) to "Configure Cloud Connector" (task-101)
+POST http://localhost:4004/odata/v4/project/TaskAssignments
+Content-Type: application/json
+
+{
+  "task_ID": "task-101",
+  "employee_ID": "emp-001",
+  "effort": 20
+}

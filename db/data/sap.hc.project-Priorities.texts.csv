@@ -1,0 +1,6 @@
+code,locale,name,descr
+BTN_SAVE,en-US,Save Changes,Button text for saving form data
+BTN_SAVE,es-ES,Guardar Cambios,Button text for saving form data in Spanish
+BTN_SAVE,fr-FR,Enregistrer,Button text for saving form data in French
+ERR_404,en-US,Page Not Found,Error header for missing resources
+ERR_404,de-DE,Seite nicht gefunden,Error header for missing resources in German

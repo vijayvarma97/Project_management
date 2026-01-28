@@ -1,0 +1,6 @@
+code,locale,name,descr
+STS_NEW,en,New,Newly created task
+STS_NEW,de,Neu,Neu erstellte Aufgabe
+STS_INPR,en,In Progress,Work underway
+STS_INPR,de,In Bearbeitung,Arbeit im Gange
+STS_DONE,fr,Terminé,Tâche terminée

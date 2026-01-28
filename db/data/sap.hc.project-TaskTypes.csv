@@ -1,0 +1,4 @@
+code,name,descr
+PHASE;Phase;Top-level project phase
+TASK;Task;Standard work item
+MILESTONE;Milestone;Key delivery point

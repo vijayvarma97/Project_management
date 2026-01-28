@@ -1,0 +1,6 @@
+code,locale,name,descr
+TYP_DEV,en,Development,Implementation work
+TYP_DEV,de,Entwicklung,Implementierungsarbeiten
+TYP_QA,en,Quality Assurance,Testing phase
+TYP_QA,de,Qualitätssicherung,Testphase
+TYP_DES,fr,Conception,Conception graphique

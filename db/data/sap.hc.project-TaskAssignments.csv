@@ -1,0 +1,4 @@
+ID,task_ID,employee_ID,effort
+ASSIGN-01,task-11,EMP-100,20
+ASSIGN-02,task-12,EMP-101,15
+ASSIGN-03,task-21,EMP-100,10
